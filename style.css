@@ -1,0 +1,167 @@
+:root{
+ --gr:#6dff7c;--cy:#53e0ff;--rd:#ff5b6e;--am:#ffc24f;--pu:#b07cff;
+ --dim:#7fae8e;--tx:#cfe8d4
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:
+  radial-gradient(1100px 500px at 50% -140px,#0d2a1c 0%,transparent 60%),
+  radial-gradient(900px 600px at 85% 110%,#0a1c2a 0%,transparent 55%),
+  #05080c;
+ color:var(--tx);font-family:'Consolas','Courier New',monospace;
+ display:flex;flex-direction:column;align-items:center;height:100vh;overflow:hidden
+}
+/* ==== HUD ==== */
+#top{
+ width:1000px;max-width:100vw;display:flex;gap:10px;align-items:center;
+ padding:10px 12px;font-size:13.5px;flex-wrap:wrap;
+ border-bottom:1px solid #14301f;background:rgba(6,12,9,.7);backdrop-filter:blur(4px)
+}
+#top b{color:var(--gr)}
+#top .cy{color:var(--cy)}#top .am{color:var(--am)}
+#hBar{flex:1;min-width:110px;height:12px;border:1px solid #2b4a38;background:#0a1410;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 6px #000}
+#hBarFill{height:100%;width:100%;background:linear-gradient(90deg,#2f8f4e,#6dff7c);transition:width .15s;box-shadow:0 0 8px #6dff7c66}
+button{
+ background:linear-gradient(180deg,#10241a,#0c1a14);color:var(--gr);
+ border:1px solid #2f5c3e;border-radius:6px;padding:7px 14px;
+ font-family:inherit;font-size:13px;cursor:pointer;transition:all .15s
+}
+button:hover:not(:disabled){background:#16301f;border-color:var(--gr);box-shadow:0 0 12px rgba(109,255,124,.25);transform:translateY(-1px)}
+button:disabled{opacity:.35;cursor:default;transform:none}
+button.big{font-size:16px;padding:11px 26px;letter-spacing:1px}
+/* ==== Поле ==== */
+#wrap{position:relative;margin-top:8px}
+canvas{
+ display:block;background:#060a0e;border:1px solid #1d3326;border-radius:8px;
+ box-shadow:0 0 40px rgba(109,255,124,.07),0 8px 40px rgba(0,0,0,.6)
+}
+#scan{
+ position:absolute;inset:0;pointer-events:none;border-radius:8px;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 4px);
+ mix-blend-mode:multiply
+}
+#vign{
+ position:absolute;inset:0;pointer-events:none;border-radius:8px;
+ background:radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.45) 100%)
+}
+/* ==== Оверлеи ==== */
+.overlay{
+ position:absolute;inset:0;border-radius:8px;
+ background:linear-gradient(180deg,rgba(4,10,8,.93),rgba(3,7,10,.96));
+ display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px;overflow:auto;
+ backdrop-filter:blur(3px)
+}
+.hidden{display:none!important}
+h1{
+ color:var(--gr);letter-spacing:4px;font-size:32px;text-align:center;
+ text-shadow:0 0 22px rgba(109,255,124,.45),0 0 60px rgba(109,255,124,.18)
+}
+h2{color:var(--cy);font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);max-width:700px;text-align:center;font-size:12.5px;line-height:1.65}
+.lead b{color:var(--tx)}
+.mrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.ocard{
+ flex:0 0 250px;scroll-snap-align:start;background:linear-gradient(180deg,#0e1c14,#0a1310);
+ border:1px solid #2f5c3e;border-radius:10px;padding:14px;
+ font-size:13px;line-height:1.55;display:flex;flex-direction:column;gap:8px;
+ transition:transform .15s,box-shadow .15s,border-color .15s
+}
+.ocard:hover{transform:translateY(-3px);border-color:var(--gr);box-shadow:0 6px 20px rgba(109,255,124,.12)}
+.ocard h3{color:var(--am);font-size:15px;letter-spacing:.5px}
+.diff{color:var(--rd)}
+.note{color:var(--dim);font-size:12px;max-width:740px;text-align:center;line-height:1.6}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;width:100%;max-width:960px}
+.sitem{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ background:linear-gradient(180deg,#0e1c14,#0a1310);
+ border:1px solid #2b4a38;border-radius:8px;padding:7px 10px;font-size:12.5px;
+ transition:border-color .15s
+}
+.sitem:hover{border-color:#3f7a55}
+.sitem canvas{flex:0 0 58px}
+.sitem .info{flex:1}
+.sitem .lvl{color:var(--cy);font-size:11px;display:block;margin-top:3px}
+.sitem.locked{opacity:.4}
+.sname{color:var(--tx)}
+.sitem[data-cur="frags"] button{color:var(--cy);border-color:#2f5c6e}
+.sitem[data-cur="frags"] button:hover:not(:disabled){border-color:var(--cy)}
+.sitem[data-cur="money"] button{color:var(--am);border-color:#6e5c2f}
+.sitem[data-cur="money"] button:hover:not(:disabled){border-color:var(--am)}
+/* ==== Док (нижняя панель) ==== */
+#dock{width:1000px;max-width:100vw;margin-top:6px;display:none;flex-direction:column;gap:8px}
+#dockTabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#dockTabs button.sel{border-color:var(--am);color:var(--am);box-shadow:0 0 10px rgba(255,194,79,.2)}
+#dockStats{margin-left:auto;color:var(--dim);font-size:12px}
+.dockOrders{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+#orderModal,#shopModal,#helpModal{
+ position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:860px;max-width:96vw;max-height:82vh;overflow:auto;z-index:40;
+ background:linear-gradient(180deg,#0e1c14,#0a1310);
+ border:1px solid #2f5c3e;border-radius:12px;padding:18px;
+ display:none;flex-direction:column;gap:12px;
+ box-shadow:0 20px 60px rgba(0,0,0,.7)
+}
+#orderModal.open,#shopModal.open,#helpModal.open{display:flex}
+/* скорость и авто-волны теперь в верхней панели */
+#speedbar{display:flex;gap:4px;align-items:center}
+#speedbar button{padding:4px 9px;font-size:12px;min-width:0}
+#speedbar button.sel{border-color:var(--cy);color:var(--cy);box-shadow:0 0 10px rgba(83,224,255,.3)}
+#autoWaves{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--dim);user-select:none;white-space:nowrap}
+#autoWaves:hover{color:var(--tx)}
+#autoWaves input{display:none}
+#autoWaves .box{width:16px;height:16px;flex:0 0 16px;border:1px solid #2f5c3e;border-radius:5px;background:#0a1410;position:relative;transition:all .15s}
+#autoWaves input:checked+.box{border-color:var(--gr);background:linear-gradient(180deg,#14301f,#0c1a14);box-shadow:0 0 10px rgba(109,255,124,.35)}
+#autoWaves .box::after{content:'';position:absolute;left:4px;top:4px;width:7px;height:4px;border-left:2px solid var(--gr);border-bottom:2px solid var(--gr);transform:rotate(-45deg);opacity:0;transition:opacity .12s}
+#autoWaves input:checked+.box::after{opacity:1}
+#btnHelp{width:36px;padding:7px 0;font-size:15px;font-weight:bold;color:var(--cy);border-color:#2f5c6e;text-align:center}
+#btnHelp:hover:not(:disabled){border-color:var(--cy)}
+#helpCvs{border:1px solid #1d3326;border-radius:8px;background:#060a0e;max-width:100%}
+/* ==== Панель постройки ==== */
+#buildbar{display:flex;gap:8px;margin-top:8px;justify-content:center;flex-wrap:wrap}
+#buildbar button{min-width:210px;text-align:left;line-height:1.35;display:flex;align-items:center;gap:8px;padding:5px 10px}
+#buildbar button canvas{flex:0 0 58px}
+#buildbar button.sel{border-color:var(--am);color:var(--am);box-shadow:0 0 12px rgba(255,194,79,.3)}
+#buildbar button.poor{opacity:.45}
+#buildbar small{color:var(--dim)}
+#hint{font-size:12px;color:var(--dim);padding:5px;text-align:center;min-height:22px}
+#toast{
+ position:absolute;left:50%;bottom:64px;transform:translateX(-50%);
+ background:#1a0e10;border:1px solid var(--rd);color:var(--rd);
+ padding:8px 16px;border-radius:8px;font-size:13px;
+ opacity:0;pointer-events:none;transition:opacity .25s;z-index:6;
+ box-shadow:0 0 18px rgba(255,91,110,.25)
+}
+.rep{background:#0c1610;border:1px solid #2f5c3e;border-radius:10px;padding:16px 20px;min-width:400px;font-size:13px}
+.rrow{display:flex;justify-content:space-between;gap:30px;padding:4px 0}
+.rrow.tot{border-top:1px solid #2f5c3e;margin-top:6px;padding-top:9px;color:var(--am);font-size:15px}
+/* ==== Модал заказов ==== */
+#orderModal{
+ position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:860px;max-width:96vw;max-height:82vh;overflow:auto;z-index:40;
+ background:linear-gradient(180deg,#0e1c14,#0a1310);
+ border:1px solid #2f5c3e;border-radius:12px;padding:18px;
+ display:none;flex-direction:column;gap:12px;
+ box-shadow:0 20px 60px rgba(0,0,0,.7)
+}
+#orderModal.open{display:flex}
+/* ==== Обучение: световое пятно ==== */
+#tutVeil{position:fixed;inset:0;z-index:60}
+#tutHole{
+ position:absolute;border-radius:50%;pointer-events:none;
+ box-shadow:0 0 0 9999px rgba(0,0,0,.82),0 0 0 3px var(--gr),0 0 34px rgba(109,255,124,.55);
+ animation:tutPulse 1.3s ease-in-out infinite
+}
+@keyframes tutPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#tutMsg{
+ position:absolute;background:#0e1c14;border:1px solid var(--gr);border-radius:10px;
+ padding:10px 14px;color:var(--tx);font-size:13px;max-width:340px;line-height:1.5;
+ pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.6)
+}
+#vIntro{
+ position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+ z-index:50;background:linear-gradient(180deg,#0e1c14,#0a1310);
+ border:1px solid var(--pu);border-radius:12px;padding:18px;
+ display:none;flex-direction:column;align-items:center;gap:10px;
+ box-shadow:0 20px 60px rgba(0,0,0,.7);max-width:560px;text-align:center
+}
+#vIntro.open{display:flex}
