@@ -102,10 +102,6 @@ h2{color:var(--cy);font-size:15px;letter-spacing:2px;text-transform:uppercase}
  box-shadow:0 20px 60px rgba(0,0,0,.7)
 }
 #orderModal.open,#shopModal.open,#helpModal.open{display:flex}
-/* скорость и авто-волны теперь в верхней панели */
-#speedbar{display:flex;gap:4px;align-items:center}
-#speedbar button{padding:4px 9px;font-size:12px;min-width:0}
-#speedbar button.sel{border-color:var(--cy);color:var(--cy);box-shadow:0 0 10px rgba(83,224,255,.3)}
 #autoWaves{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--dim);user-select:none;white-space:nowrap}
 #autoWaves:hover{color:var(--tx)}
 #autoWaves input{display:none}
@@ -134,16 +130,6 @@ h2{color:var(--cy);font-size:15px;letter-spacing:2px;text-transform:uppercase}
 .rep{background:#0c1610;border:1px solid #2f5c3e;border-radius:10px;padding:16px 20px;min-width:400px;font-size:13px}
 .rrow{display:flex;justify-content:space-between;gap:30px;padding:4px 0}
 .rrow.tot{border-top:1px solid #2f5c3e;margin-top:6px;padding-top:9px;color:var(--am);font-size:15px}
-/* ==== Модал заказов ==== */
-#orderModal{
- position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
- width:860px;max-width:96vw;max-height:82vh;overflow:auto;z-index:40;
- background:linear-gradient(180deg,#0e1c14,#0a1310);
- border:1px solid #2f5c3e;border-radius:12px;padding:18px;
- display:none;flex-direction:column;gap:12px;
- box-shadow:0 20px 60px rgba(0,0,0,.7)
-}
-#orderModal.open{display:flex}
 /* ==== Обучение: световое пятно ==== */
 #tutVeil{position:fixed;inset:0;z-index:60}
 #tutHole{
@@ -166,8 +152,6 @@ h2{color:var(--cy);font-size:15px;letter-spacing:2px;text-transform:uppercase}
 }
 #vIntro.open{display:flex}
 #top{display:flex;align-items:center;gap:10px;white-space:nowrap}
-#top .stat{display:flex;align-items:center;gap:4px}
-#top .stat i{font-style:normal;opacity:.85}
 #icoVir,#icoWave,#icoServ{width:32px;height:32px;flex:0 0 auto}
 #hBar{flex:1;min-width:60px}
 #speedbox{display:flex;align-items:center;gap:1px;padding:2px 4px;border:1px solid var(--gr);border-radius:4px}
@@ -196,3 +180,28 @@ h2{color:var(--cy);font-size:15px;letter-spacing:2px;text-transform:uppercase}
  filter:blur(2px) /* мыло на краях съедает запас в 16px по кругу */
 }
 #intro>*:not(#introCvs){position:relative;z-index:1} /* текст поверх бегущих вирусов */
+.mclose{align-self:flex-end}
+.noteL{text-align:left;max-width:760px}
+/* ===== КАСТОМНЫЙ СКРОЛЛБАР ===== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+
+::-webkit-scrollbar-track {
+  background: #0a1310;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6dff7c;
+  border-radius: 5px;
+  border: 1px solid #1e3a2a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c8ffab; /* чуть ярче при наведении */
+}
+
+/* кроссбраузерная «минимальная» версия для Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #6dff7c #0a1310;
+}
