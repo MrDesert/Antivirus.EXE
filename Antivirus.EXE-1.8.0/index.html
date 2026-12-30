@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ANTIVIRUS.EXE v1.8.0 — студия кибербезопасности</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top">
+  <span>&#8381; <b id="hMoney">0</b></span>
+  <span><b class="cy">{}</b> <span id="hFrag" class="cy">0</span></span>
+  <span id="hBitsWrap" class="hidden">&#9670; <b id="hBits" class="am">0</b></span>
+  <canvas id="icoWave" width="32" height="32" title="Волна"></canvas>
+  <label id="autoWaves" title="Волны идут одна за другой, без паузы на стройку">
+    <input type="checkbox" id="chkAuto"><span class="box"></span>авто
+  </label>
+  <div id="speedbox" class="hidden"><span id="spdUp">&#9650;</span><b id="spdVal">&#215;1</b><span id="spdDn">&#9660;</span></div>
+  <canvas id="icoServ" width="32" height="32" title="Серверы"></canvas>
+  <div id="hBar"><div id="hBarFill"></div></div>
+  <canvas id="icoVir" width="32" height="32" title="Вирусов на поле"></canvas>
+  <button id="btnHelp" style="display:none" title="Как играть в заказ">?</button>
+  <button id="btnSnd" title="Звук">&#128266;</button>
+  <button id="btnPause" title="Пауза (P)"><i></i><i></i></button>
+</div>
+
+<div id="bar"><button id="manage">Компания</button><span id="rank"></span><div id="powers"></div><button id="info">Журнал</button></div><div id="mission"></div>
+<div id="wrap">
+  <canvas id="cvs" width="1000" height="640"></canvas>
+  <div id="scan"></div>
+  <div id="vign"></div>
+  <div id="buildbar" class="hidden"></div>
+  <div id="hint"></div>
+
+  <div id="pause" class="overlay hidden">
+    <h2>Пауза</h2>
+    <div id="pauseInfo" class="note"></div>
+    <div class="mrow"><button id="btnResume">Продолжить (P)</button><button id="btnMenu2">На полигон</button></div>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <h1 id="overTitle">&mdash;</h1>
+    <div class="rep" id="report"></div>
+    <div class="mrow"><button id="btnRetry">Ещё раз</button><button id="btnMenu3">На полигон</button></div>
+  </div>
+  <div id="intro" class="overlay">
+    <canvas id="introCvs" width="1000" height="640"></canvas>
+    <h1>ANTIVIRUS.EXE</h1>
+    <p class="lead">2031 год. Дикий код мутирует быстрее, чем успевают писать сигнатуры.<br>Вы — небольшая студия кибербезопасности с собственным <b>испытательным полигоном</b>: в песочнице крутится ядро, а на него набрасываются образцы живых вирусов, выбитые из полевых боёв в заказах.</p>
+    <p class="lead">Пока город спит, чужие серверы трещат по швам — и это ваш хлеб. Каждое существо, пойманное на полигоне, — кусочек чужого кода, из которого R&D собирает ваше оружие.</p>
+    <div class="icards">
+      <div class="icard"><b class="cy">{ }</b><span>фрагменты вирусов — валюта R&D: башни, ЭМИ, ракеты, броня</span></div>
+      <div class="icard"><b class="mn">&#8381;</b><span>деньги заказчиков — за то, что ваши башни держат серверы</span></div>
+    </div>
+    <p class="lead dimline">полигон &rarr; фрагменты &rarr; R&D &rarr; заказы &rarr; деньги &rarr; магазин ПОЛИГОН</p>
+    <div class="mrow"><button id="skip">Пропустить обучение</button><button id="btnIntroGo" class="big">Запустить полигон &#9654;</button></div>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<div id="dock">
+  <div id="dockTabs">
+    <button data-t="orders">ЗАКАЗЫ</button>
+    <button data-t="res">R&amp;D &middot; {}</button>
+    <button data-t="corp">ПОЛИГОН &middot; &#8381;</button>
+    <span id="dockStats"></span>
+  </div>
+</div>
+
+<div id="orderModal">
+  <button id="btnModalClose" class="mclose">✕ закрыть</button>
+  <h2>Доступные заказы</h2><button id="reroll">Обновить за 10 ₽</button>
+  <div class="dockOrders" id="modalOrderRow"></div>
+</div>
+<div id="shopModal">
+  <button id="btnShopClose" class="mclose">✕ закрыть</button>
+  <h2 id="shopTitle">R&D</h2>
+  <div class="shopgrid" id="mShopBody"></div>
+</div>
+<div id="helpModal">
+  <button id="btnHelpClose" class="mclose">✕ закрыть</button>
+  <h2>Как играть</h2>
+  <div class="note noteL">
+   <b style="color:var(--gr)">Суть:</b> на полигоне кликами и улучшениями выбиваешь волны и фармишь фрагменты {}. В R&D из них пишется антивирус — башни, ЭМИ, ракеты, броня. Затем берёшь заказы: защищаешь серверы клиента за деньги &#8381; и тратишь их в магазине ПОЛИГОН.<br>
+   <b style="color:var(--cy)">Цикл:</b> полигон → фрагменты → R&D → заказы → деньги → магазин ПОЛИГОН → полигон.<br>
+   <b style="color:var(--am)">Полигон сохраняется между заказами.</b> Волны запускаешь сам (Пробел или клик по «плей» у ядра) — или включи чекбокс «авто» вверху, и они пойдут гуськом. Если ядро уничтожено — аварийный откат на три волны, накопленные ресурсы сохраняются.
+  </div>
+    <canvas id="helpCvs" width="760" height="330"></canvas>
+  <div class="note noteL">
+   <b style="color:var(--gr)">Цель:</b> не пустить вирусы к серверам. Потеряли все серверы — заказ провален и оплата урезана.<br>
+   <b style="color:var(--cy)">Фаза стройки:</b> перед каждой волной есть 10–14 игровых секунд. Строить можно и во время боя. Ставьте башни прямо на пути: сканер бьёт одиночные цели, ЭМИ замедляет, ракеты бьют по площади, фаервол блокирует путь, гаусс — сверхдальний выстрел. Брандмауэр (F) не ставится на поле — он накидывается щитом на сервер, ядро или башню, до 10 слоёв на цель.<br>
+   <b style="color:var(--am)">Управление:</b> ЛКМ — построить · ПКМ — продать (50% обратно) · клавиши 1–5 — выбрать объект · F — накинуть брандмауэр на цель · Enter или клик по пульсирующему серверу — начать волну сразу · скорость ×1–×4 — вверху рядом с паузой · P — пауза.<br>
+   <b style="color:var(--pu)">Награда:</b> убитые вирусы дают биты ◆ на постройки, в конце — рубли за базу заказа, целость серверов и скорость.
+  </div>
+</div>
+<div id="vIntro">
+  <h2 id="vIntroName"></h2>
+  <canvas id="vIntroCvs" width="240" height="200"></canvas>
+  <div id="vIntroText" class="note" style="max-width:520px;text-align:left"></div>
+  <button id="btnVIntro">Понятно</button>
+</div>
+<div id="tutVeil" class="hidden">
+  <div id="tutHole"></div>
+  <div id="tutMsg"></div>
+</div>
+
+<section id="office"><button class="mclose" id="exitOffice">✕ Закрыть</button><h2 id="officeTitle"></h2><nav id="sections"></nav><div id="content"></div></section>
+<script src="js/base.js"></script>
+<script src="js/config.js"></script>
+<script src="js/save.js"></script>
+<script src="js/research.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/state.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/polygon.js"></script>
+<script src="js/towers.js"></script>
+<script src="js/orders.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/render.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/input.js"></script>
+<script src="js/company.js"></script>
+<script src="js/abilities.js"></script>
+<script src="js/threats.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/main.js"></script>
+</body></html>

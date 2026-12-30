@@ -1,0 +1,13 @@
+'use strict';
+const medalDescriptions=['Выполнить первый заказ','Уничтожить 1 000 вирусов','Заработать 1 000 000 ₽','10 волн без ручного урона','Победить без повреждения серверов','Собрать всех сотрудников','Победить ZERO DAY','Переродиться'];
+const medalProgress=[()=>SV.total.wins||0,()=>SV.total.kills||0,()=>SV.total.money||0,()=>SV.total.idle||0,()=>SV.total.perfect||0,()=>team.filter(level).length+Number(staffHired()),()=>SV.total.zero||0,()=>SV.total.cycles||0];
+const medalGoals=[1,1000,1000000,10,1,6,1,1];
+function art(parent,file,cls='art'){const img=document.createElement('img');img.className=cls;img.src='assets/visual/'+file+'.webp';img.alt='';parent.appendChild(img);return img}
+function progress(parent,value,max){const p=document.createElement('div');p.className='visual-progress';const fill=document.createElement('i');fill.style.width=Math.min(100,Math.max(0,value/max*100))+'%';p.appendChild(fill);parent.appendChild(p)}
+function medalCard(name,i){const a=card(name,medalDescriptions[i]);a.className='medal-card '+(SV.badges[i]?'earned':'unearned');art(a,'medal'+i,'medal-art');const value=SV.badges[i]?medalGoals[i]:Math.min(medalGoals[i],medalProgress[i]());progress(a,value,medalGoals[i]);const status=document.createElement('small');status.textContent=SV.badges[i]?'ПОЛУЧЕНО':fmt(value)+' / '+fmt(medalGoals[i]);a.appendChild(status)}
+const medalQueue=[];let medalShowing=false;
+function achievementNotice(i){medalQueue.push(i);if(!medalShowing)nextMedal()}
+function nextMedal(){if(!medalQueue.length){medalShowing=false;return}medalShowing=true;const i=medalQueue.shift(),a=$('achievementNotice');a.innerHTML='';art(a,'medal'+i,'notice-art');const body=document.createElement('div');body.className='notice-copy';const label=document.createElement('small');label.textContent='ДОСТИЖЕНИЕ РАЗБЛОКИРОВАНО';const title=document.createElement('strong');title.textContent=medals[i][0];const desc=document.createElement('span');desc.textContent=medalDescriptions[i];body.appendChild(label);body.appendChild(title);body.appendChild(desc);a.appendChild(body);if($('office').classList.contains('open')&&$('officeTitle').textContent.startsWith('Достижения'))office(3);a.classList.add('visible');beep(523,.22,'sine',.08);setTimeout(()=>beep(659,.22,'sine',.08),120);setTimeout(()=>beep(784,.4,'sine',.08),240);setTimeout(()=>{a.classList.remove('visible');setTimeout(nextMedal,450)},4400)}
+const clientArt=['home','office','home','shop','bank','office','data','gov','lab'];
+function orderArt(a,o){art(a,clientArt[o.client]||'home','order-art')}
+function projectArt(a,k,l,max){const i=team.indexOf(k);art(a,i>=0?'staff'+i:['hardware','radar','auto'].includes(k)?'data':'office','project-art');progress(a,l,max)}
